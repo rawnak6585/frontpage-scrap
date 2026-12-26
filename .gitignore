@@ -1,0 +1,1 @@
+__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.env\n*.db\ndigest.md\n.pytest_cache/\n

@@ -1,0 +1,5 @@
+{
+  "subreddits": ["python", "opensource", "learnprogramming"],
+  "keywords": ["python", "project", "release"],
+  "limit_per_subreddit": 10
+}
