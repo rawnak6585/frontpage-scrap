@@ -29,7 +29,7 @@ pytest -q
 2. Keep the change small and focused — one feature or fix per pull request.
 3. Add or update tests in `tests/` for any behavior change. Feed tests use
    saved fixtures and a fake opener — never hit a live site from a test.
-4. Run `pytest -q` and the sample smoke test: `python -m reddit_digest --sample`
+4. Run `pytest -q` and the sample smoke test: `python -m daily_digest --sample`
 5. Open a pull request describing what changed and why.
 
 ## Ground rules

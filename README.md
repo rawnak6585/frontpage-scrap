@@ -7,8 +7,7 @@ only read what you care about.
 **No API key, no account, no dependencies** (Python standard library only).
 Daily Digest reads public RSS/Atom feeds — the simple lists of newest posts
 that many sites publish for programs — filters them by your keywords, removes
-duplicates, and renders a clean digest grouped by category. Later in the
-sprint, the same digest becomes a simple web page with sections.
+duplicates, and renders a clean Markdown digest grouped by category.
 
 > **Why the pivot?** This project started as a Reddit digest. On
 > 2026-12-27 a live test from a home connection confirmed what a datacenter
@@ -26,43 +25,65 @@ sprint, the same digest becomes a simple web page with sections.
 git clone https://github.com/rawnak6585/reddit-digest.git
 cd reddit-digest
 
-# Try it offline with bundled sample data
-python -m reddit_digest --sample
+# Try it offline with bundled sample data (no network needed)
+python -m daily_digest --sample
+
+# See the categories and where each one reads from
+python -m daily_digest --list-categories
+
+# Your morning page: tech + YouTube only, 3 items per feed
+python -m daily_digest --category tech --category youtube -n 3
+
+# Only keep items matching a keyword, drop another, save to a file
+python -m daily_digest --category tech -k python -x crypto -o digest.md
+
+# Add any feed of your own
+python -m daily_digest https://example.com/feed.xml
 ```
 
-Real category feeds land on Days 2–3 of the sprint (see
-[ROADMAP.md](ROADMAP.md)). The planned usage:
-
-```bash
-# Your morning page: tech + YouTube only
-python -m reddit_digest --category tech --category youtube
-
-# Only keep items matching keywords, and save to a file
-python -m reddit_digest --category tech -k python -k release -o digest.md
-```
-
-Planned example output:
+Example output (`--sample`):
 
 ```markdown
-# Daily Digest — 2027-01-02
+# Daily Digest — 2026-12-27
 
 ## Tech
 
-- [Show HN: I built a tiny feed reader](https://news.ycombinator.com/item?id=example)
+- [Show HN: I built a tiny feed reader](https://news.ycombinator.com/item?id=example) — Hacker News
+- [A new Python release is out](https://example.com/python-release) — Ars Technica
+
+## Politics
+
+- [Parliament debates the new budget](https://example.com/budget-debate) — BBC Politics
+
+## Memes
+
+- [When the code works first try](https://example.com/meme-first-try) — Memes (lemmy.world)
 
 ## YouTube
 
-- [How computers actually work](https://www.youtube.com/watch?v=example)
+- [How computers actually work](https://www.youtube.com/watch?v=example) — Veritasium
 ```
+
+## Categories
+
+| Category   | Sources                                              |
+|------------|------------------------------------------------------|
+| `tech`     | Hacker News, Ars Technica, The Verge                 |
+| `politics` | BBC Politics, NPR Politics, The Guardian Politics    |
+| `memes`    | Lemmy meme communities, Programmer Humor             |
+| `youtube`  | Veritasium, Marques Brownlee, Kurzgesagt             |
+
+Run `python -m daily_digest --list-categories` for the exact list, and
+`python -m daily_digest --help` for every option.
 
 ## How it works
 
 Each source exposes a public RSS or Atom feed: a machine-readable list of its
 newest items. Daily Digest fetches the feeds for the categories you choose,
-checks that each response really is a feed (and fails loudly when it is not,
-instead of silently printing an empty digest), parses items with the standard
-library, filters by your keywords, removes duplicates, and renders Markdown
-grouped by category.
+checks that each response really is a feed (and warns loudly when it is not,
+instead of silently printing an empty digest), waits briefly between
+requests, retries once if a site asks it to slow down, filters by your
+keywords, removes duplicates, and renders Markdown grouped by category.
 
 Please be a good citizen: keep request rates low, use a descriptive user
 agent (already set), and respect each source's terms. This tool only reads

@@ -16,20 +16,23 @@ one shippable piece per day. Check an item off when its pull request merges.
 
 ## Sprint plan
 
-- [x] Day 1 (Dec 27): Home-connection test — done. `--sample` works; the
+- [x] Day 1 (Dec 27): Home-connection test — done. `--sample` worked; the
       real Reddit fetch returned 404, proving Reddit RSS is gone. Decision:
-      pivot to a multi-source category digest. Still to do today: add the
-      CI workflow (`.github/workflows/ci.yml`) via the GitHub web UI so
-      tests run on every push and pull request.
-- [ ] Days 2–3 (Dec 28–29): Feed engine — fetch any RSS/Atom feed URL,
-      with built-in category presets (Tech, Politics, Memes, YouTube) made
-      of open feeds (news sites, Hacker News, Lemmy, blogs, YouTube
-      channels). Check each response really is a feed (content-type / XML)
-      and fail loudly instead of printing an empty digest. Polite pacing,
-      retry honoring rate-limit headers on HTTP 429, descriptive
-      User-Agent, honest warnings naming any source that failed. Tests use
-      a fake opener and saved response fixtures (ok, 404, 429, HTML
-      challenge) so contributors never need to hit a live site.
+      pivot to a multi-source category digest. The docs, repo description,
+      and then the whole codebase were renamed to Daily Digest the same day.
+      Still to do: add the CI workflow (`.github/workflows/ci.yml`) via the
+      GitHub web UI so tests run on every push and pull request.
+- [x] Days 2–3 (Dec 28–29), done early on Dec 27: Feed engine — fetch any
+      RSS/Atom feed URL, with built-in category presets (Tech, Politics,
+      Memes, YouTube) made of open feeds (news sites, Hacker News, Lemmy,
+      YouTube channels), each verified live. Every response is checked to
+      really be a feed (content-type / XML) and fails loudly instead of
+      printing an empty digest. Polite pacing, one retry honoring
+      `Retry-After` on HTTP 429/5xx, descriptive User-Agent, honest
+      warnings naming any source that failed. Package renamed to
+      `daily_digest`; CLI is `python -m daily_digest` with `--category`,
+      `--list-categories`, keyword include/exclude, and custom feed URLs.
+      Tests use a fake opener, so they never hit a live site.
 - [ ] Day 4 (Dec 30): JSON config file (`examples/config.example.json`)
       where users define their own categories and sources; CLI arguments
       override config. `--since` filter and `--max-total` cap.
@@ -41,8 +44,9 @@ one shippable piece per day. Check an item off when its pull request merges.
       simple web page with one section per category. Real sample output at
       the top of the README.
 - [ ] Days 8–10 (Jan 3–5): Polish — more sources per category, edge
-      cases, error messages, extra tests, README/CONTRIBUTING cleanup,
-      rename the package/repo from `reddit-digest` to match the new name.
+      cases, error messages, extra tests, README/CONTRIBUTING cleanup, and
+      optionally rename the GitHub repo from `reddit-digest` to
+      `daily-digest` to match the project name.
 - [ ] Days 11–14 (Jan 6–9): Buffer for surprises, then release v0.2.0
       with a changelog. Done.
 

@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "reddit-digest"
-version = "0.1.0"
-description = "Turn public subreddit feeds into a clean Markdown digest. No API key needed."
+name = "daily-digest"
+version = "0.2.0"
+description = "Your everyday news from many sites in one page — Tech, Politics, Memes, YouTube and more, collected from open RSS/Atom feeds. No API key needed."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -15,10 +15,10 @@ dependencies = []
 dev = ["pytest>=8"]
 
 [project.scripts]
-reddit-digest = "reddit_digest.cli:main"
+daily-digest = "daily_digest.cli:main"
 
 [tool.setuptools]
-packages = ["reddit_digest"]
+packages = ["daily_digest"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

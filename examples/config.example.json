@@ -1,5 +1,7 @@
 {
-  "subreddits": ["python", "opensource", "learnprogramming"],
-  "keywords": ["python", "project", "release"],
-  "limit_per_subreddit": 10
+  "categories": ["tech", "youtube"],
+  "custom_feeds": ["https://example.com/feed.xml"],
+  "keywords": ["python", "release"],
+  "exclude": ["crypto"],
+  "limit_per_feed": 5
 }

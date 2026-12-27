@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Reddit Digest
+about: Suggest an idea for Daily Digest
 labels: enhancement
 ---
 
@@ -9,4 +9,4 @@ labels: enhancement
 **What would you like to happen?**
 
 **Smallest first step**
-<!-- A tiny version that could be done in one sitting is perfect for a weekly contribution. -->
+<!-- A tiny version that could be done in one sitting is perfect for a contribution. -->
