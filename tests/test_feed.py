@@ -4,7 +4,7 @@ from email.message import Message
 
 import pytest
 
-from daily_digest.feed import FeedError, fetch_feed, parse_feed
+from frontpage_scrap.feed import FeedError, fetch_feed, parse_feed
 
 RSS = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">

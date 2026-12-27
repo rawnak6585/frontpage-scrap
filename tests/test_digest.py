@@ -1,7 +1,7 @@
 from datetime import date
 
-from daily_digest.digest import dedupe, filter_keywords, render_markdown
-from daily_digest.models import Item
+from frontpage_scrap.digest import dedupe, filter_keywords, render_markdown
+from frontpage_scrap.models import Item
 
 ITEMS = [
     Item(title="Python tips", url="https://example.com/1", category="Tech", source="Hacker News"),
@@ -35,7 +35,7 @@ def test_dedupe_keeps_first_occurrence():
 
 def test_render_markdown_groups_by_category_with_sources():
     output = render_markdown(dedupe(ITEMS), today=date(2026, 12, 27))
-    assert "# Daily Digest — 2026-12-27" in output
+    assert "# Frontpage Scrap — 2026-12-27" in output
     assert "## Tech" in output
     assert "## Politics" in output
     assert "[Python tips](https://example.com/1) — Hacker News" in output

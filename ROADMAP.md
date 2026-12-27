@@ -7,7 +7,7 @@ one shippable piece per day. Check an item off when its pull request merges.
 > home-connection test returned the same HTTP 404 as the earlier datacenter
 > test, and research confirmed why: Reddit ended RSS support in November
 > 2026, so subreddit feeds are gone for everyone — not blocked, removed.
-> The project is now **Daily Digest**: everyday news collected from many
+> The project became Daily Digest, then **Frontpage Scrap**: everyday news collected from many
 > sites into one page, separated into categories (Tech, Politics, Memes,
 > YouTube, and more) using open RSS/Atom feeds. X is deliberately not a
 > source: it publishes no feed, its API is pay-per-use with no free read
@@ -19,7 +19,8 @@ one shippable piece per day. Check an item off when its pull request merges.
 - [x] Day 1 (Dec 27): Home-connection test — done. `--sample` worked; the
       real Reddit fetch returned 404, proving Reddit RSS is gone. Decision:
       pivot to a multi-source category digest. The docs, repo description,
-      and then the whole codebase were renamed to Daily Digest the same day.
+      and then the whole codebase were renamed to Daily Digest the same day;
+      later that day the project took its final name, Frontpage Scrap.
       Still to do: add the CI workflow (`.github/workflows/ci.yml`) via the
       GitHub web UI so tests run on every push and pull request.
 - [x] Days 2–3 (Dec 28–29), done early on Dec 27: Feed engine — fetch any
@@ -30,7 +31,7 @@ one shippable piece per day. Check an item off when its pull request merges.
       printing an empty digest. Polite pacing, one retry honoring
       `Retry-After` on HTTP 429/5xx, descriptive User-Agent, honest
       warnings naming any source that failed. Package renamed to
-      `daily_digest`; CLI is `python -m daily_digest` with `--category`,
+      `frontpage_scrap`; CLI is `python -m frontpage_scrap` with `--category`,
       `--list-categories`, keyword include/exclude, and custom feed URLs.
       Tests use a fake opener, so they never hit a live site.
 - [ ] Day 4 (Dec 30): JSON config file (`examples/config.example.json`)
@@ -44,9 +45,7 @@ one shippable piece per day. Check an item off when its pull request merges.
       simple web page with one section per category. Real sample output at
       the top of the README.
 - [ ] Days 8–10 (Jan 3–5): Polish — more sources per category, edge
-      cases, error messages, extra tests, README/CONTRIBUTING cleanup, and
-      optionally rename the GitHub repo from `reddit-digest` to
-      `daily-digest` to match the project name.
+      cases, error messages, extra tests, and README/CONTRIBUTING cleanup.
 - [ ] Days 11–14 (Jan 6–9): Buffer for surprises, then release v0.2.0
       with a changelog. Done.
 

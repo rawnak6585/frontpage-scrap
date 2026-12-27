@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Daily Digest
+about: Suggest an idea for Frontpage Scrap
 labels: enhancement
 ---
 

@@ -1,7 +1,7 @@
 import pytest
 
-from daily_digest.categories import CATEGORIES, get_category, list_categories
-from daily_digest.cli import main
+from frontpage_scrap.categories import CATEGORIES, get_category, list_categories
+from frontpage_scrap.cli import main
 
 
 def test_all_four_categories_exist_with_sources():
@@ -33,7 +33,7 @@ def test_list_categories_mentions_every_category():
 def test_cli_sample_is_grouped_by_category(capsys):
     assert main(["--sample"]) == 0
     output = capsys.readouterr().out
-    assert "# Daily Digest" in output
+    assert "# Frontpage Scrap" in output
     for heading in ("## Tech", "## Politics", "## Memes", "## YouTube"):
         assert heading in output
 

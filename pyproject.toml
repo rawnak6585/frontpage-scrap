@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "daily-digest"
+name = "frontpage-scrap"
 version = "0.2.0"
-description = "Your everyday news from many sites in one page — Tech, Politics, Memes, YouTube and more, collected from open RSS/Atom feeds. No API key needed."
+description = "Your scrapbook of the internet's front pages: everyday news from many sites in one page — Tech, Politics, Memes, YouTube and more, collected from open RSS/Atom feeds. No API key needed."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -15,10 +15,10 @@ dependencies = []
 dev = ["pytest>=8"]
 
 [project.scripts]
-daily-digest = "daily_digest.cli:main"
+frontpage-scrap = "frontpage_scrap.cli:main"
 
 [tool.setuptools]
-packages = ["daily_digest"]
+packages = ["frontpage_scrap"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

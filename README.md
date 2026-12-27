@@ -1,11 +1,11 @@
-# Daily Digest
+# Frontpage Scrap
 
-Your everyday news, collected from many sites into one clean page — separated
-into categories like **Tech**, **Politics**, **Memes**, and **YouTube**, so you
-only read what you care about.
+Your scrapbook of the internet's front pages: everyday news collected from
+many sites into one clean page — separated into categories like **Tech**,
+**Politics**, **Memes**, and **YouTube**, so you only read what you care about.
 
 **No API key, no account, no dependencies** (Python standard library only).
-Daily Digest reads public RSS/Atom feeds — the simple lists of newest posts
+Frontpage Scrap reads public RSS/Atom feeds — the simple lists of newest posts
 that many sites publish for programs — filters them by your keywords, removes
 duplicates, and renders a clean Markdown digest grouped by category.
 
@@ -13,7 +13,8 @@ duplicates, and renders a clean Markdown digest grouped by category.
 > 2026-12-27 a live test from a home connection confirmed what a datacenter
 > test had suggested: Reddit ended RSS support in November 2026, so
 > subreddit feeds return 404 for everyone. Rather than build on a closed
-> door, the project now collects from sites that still publish open feeds:
+> door, the project (briefly Daily Digest, now Frontpage Scrap) collects
+> from sites that still publish open feeds:
 > news outlets, Hacker News, Lemmy communities, blogs, and YouTube channels
 > (every channel has a feed of its newest videos). X is not a source for
 > now: it publishes no feed, its API is pay-per-use, and scraping it breaks
@@ -22,29 +23,29 @@ duplicates, and renders a clean Markdown digest grouped by category.
 ## Quick start
 
 ```bash
-git clone https://github.com/rawnak6585/reddit-digest.git
-cd reddit-digest
+git clone https://github.com/rawnak6585/frontpage-scrap.git
+cd frontpage-scrap
 
 # Try it offline with bundled sample data (no network needed)
-python -m daily_digest --sample
+python -m frontpage_scrap --sample
 
 # See the categories and where each one reads from
-python -m daily_digest --list-categories
+python -m frontpage_scrap --list-categories
 
 # Your morning page: tech + YouTube only, 3 items per feed
-python -m daily_digest --category tech --category youtube -n 3
+python -m frontpage_scrap --category tech --category youtube -n 3
 
 # Only keep items matching a keyword, drop another, save to a file
-python -m daily_digest --category tech -k python -x crypto -o digest.md
+python -m frontpage_scrap --category tech -k python -x crypto -o digest.md
 
 # Add any feed of your own
-python -m daily_digest https://example.com/feed.xml
+python -m frontpage_scrap https://example.com/feed.xml
 ```
 
 Example output (`--sample`):
 
 ```markdown
-# Daily Digest — 2026-12-27
+# Frontpage Scrap — 2026-12-27
 
 ## Tech
 
@@ -73,13 +74,13 @@ Example output (`--sample`):
 | `memes`    | Lemmy meme communities, Programmer Humor             |
 | `youtube`  | Veritasium, Marques Brownlee, Kurzgesagt             |
 
-Run `python -m daily_digest --list-categories` for the exact list, and
-`python -m daily_digest --help` for every option.
+Run `python -m frontpage_scrap --list-categories` for the exact list, and
+`python -m frontpage_scrap --help` for every option.
 
 ## How it works
 
 Each source exposes a public RSS or Atom feed: a machine-readable list of its
-newest items. Daily Digest fetches the feeds for the categories you choose,
+newest items. Frontpage Scrap fetches the feeds for the categories you choose,
 checks that each response really is a feed (and warns loudly when it is not,
 instead of silently printing an empty digest), waits briefly between
 requests, retries once if a site asks it to slow down, filters by your
