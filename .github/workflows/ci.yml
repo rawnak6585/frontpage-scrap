@@ -21,4 +21,4 @@ jobs:
       - name: Run tests
         run: pytest -q
       - name: Smoke test the CLI with sample data
-        run: python -m daily_digest --sample
+        run: python -m frontpage_scrap --sample
