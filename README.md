@@ -1,8 +1,24 @@
-# Reddit Digest
+# Daily Digest
 
-Turn public subreddit feeds into a clean Markdown digest — **no Reddit API key, no account, no dependencies** (Python standard library only).
+Your everyday news, collected from many sites into one clean page — separated
+into categories like **Tech**, **Politics**, **Memes**, and **YouTube**, so you
+only read what you care about.
 
-Built as a friendly open-source project to learn in public and contribute to every week. Small, well-tested, and easy to extend.
+**No API key, no account, no dependencies** (Python standard library only).
+Daily Digest reads public RSS/Atom feeds — the simple lists of newest posts
+that many sites publish for programs — filters them by your keywords, removes
+duplicates, and renders a clean digest grouped by category. Later in the
+sprint, the same digest becomes a simple web page with sections.
+
+> **Why the pivot?** This project started as a Reddit digest. On
+> 2026-12-27 a live test from a home connection confirmed what a datacenter
+> test had suggested: Reddit ended RSS support in November 2026, so
+> subreddit feeds return 404 for everyone. Rather than build on a closed
+> door, the project now collects from sites that still publish open feeds:
+> news outlets, Hacker News, Lemmy communities, blogs, and YouTube channels
+> (every channel has a feed of its newest videos). X is not a source for
+> now: it publishes no feed, its API is pay-per-use, and scraping it breaks
+> its rules.
 
 ## Quick start
 
@@ -12,29 +28,45 @@ cd reddit-digest
 
 # Try it offline with bundled sample data
 python -m reddit_digest --sample
-
-# Real digest from public feeds
-python -m reddit_digest python opensource learnprogramming
-
-# Only keep posts matching keywords, and save to a file
-python -m reddit_digest python -k project -k release -o digest.md
 ```
 
-Example output:
+Real category feeds land on Days 2–3 of the sprint (see
+[ROADMAP.md](ROADMAP.md)). The planned usage:
+
+```bash
+# Your morning page: tech + YouTube only
+python -m reddit_digest --category tech --category youtube
+
+# Only keep items matching keywords, and save to a file
+python -m reddit_digest --category tech -k python -k release -o digest.md
+```
+
+Planned example output:
 
 ```markdown
-# Reddit Digest — 2026-01-01
+# Daily Digest — 2027-01-02
 
-## r/python
+## Tech
 
-- [Showcase: I built a tiny Python CLI this weekend](https://www.reddit.com/r/python/comments/example1/) by u/example_dev
+- [Show HN: I built a tiny feed reader](https://news.ycombinator.com/item?id=example)
+
+## YouTube
+
+- [How computers actually work](https://www.youtube.com/watch?v=example)
 ```
 
 ## How it works
 
-Every subreddit exposes a public Atom feed at `https://www.reddit.com/r/<name>/.rss`. Reddit Digest fetches those feeds, parses them with the standard library, filters by your keywords, removes duplicates, and renders Markdown grouped by subreddit.
+Each source exposes a public RSS or Atom feed: a machine-readable list of its
+newest items. Daily Digest fetches the feeds for the categories you choose,
+checks that each response really is a feed (and fails loudly when it is not,
+instead of silently printing an empty digest), parses items with the standard
+library, filters by your keywords, removes duplicates, and renders Markdown
+grouped by category.
 
-Please be a good citizen: keep request rates low, use a descriptive user agent (already set), and respect Reddit's terms and each community's rules. This tool only reads public feeds; it never posts, votes, or logs in.
+Please be a good citizen: keep request rates low, use a descriptive user
+agent (already set), and respect each source's terms. This tool only reads
+public feeds; it never posts, votes, or logs in.
 
 ## Development
 
@@ -45,7 +77,9 @@ pytest -q
 
 ## Contributing
 
-Weekly contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the [ROADMAP.md](ROADMAP.md) for small, ready-to-pick tasks. Good first issues are labelled on GitHub.
+Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[ROADMAP.md](ROADMAP.md) for small, ready-to-pick tasks. Good first issues
+are labelled on GitHub.
 
 ## License
 
