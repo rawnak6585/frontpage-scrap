@@ -41,8 +41,9 @@ one shippable piece per day. Check an item off when its pull request merges.
 - [x] Day 5 (Dec 31), done Dec 29: `--sort` option (newest/oldest
       first) and JSON export (`--format json`, grouped by category),
       both with tests.
-- [ ] Day 6 (Jan 1): Remember seen items in a local SQLite file so
-      digests only show new ones, with a `--show-seen` flag.
+- [x] Day 6 (Jan 1), done Dec 29: Remember seen items in a local
+      SQLite file (`seen.db`) so digests only show new ones, with
+      `--show-seen` and `--db` flags and tests. Contributed in PR #7.
 - [ ] Day 7 (Jan 2): HTML output (`--format html`) — the digest as a
       simple web page with one section per category. Real sample output at
       the top of the README.

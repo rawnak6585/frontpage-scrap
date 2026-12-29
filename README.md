@@ -49,7 +49,18 @@ python -m frontpage_scrap --category tech --since 2026-12-27 --sort newest --max
 
 # JSON instead of Markdown (for other programs to read)
 python -m frontpage_scrap --category tech --format json
+
+# Show everything again, including items seen in previous runs
+python -m frontpage_scrap --category tech --show-seen
 ```
+
+## Only new items: seen-item memory
+
+Frontpage Scrap remembers the items it has already shown you in a small
+local database file (`seen.db`, created automatically), so each run only
+shows new items. Use `--show-seen` to include already-seen items again,
+or `--db PATH` to keep the memory file somewhere else. The database is
+yours only — it is gitignored and never uploaded.
 
 ## Make it yours: the config file
 
