@@ -1,8 +1,6 @@
 # Frontpage Scrap
 
-Your scrapbook of the internet's front pages: everyday news collected from
-many sites into one clean page — separated into categories like **Tech**,
-**Politics**, **Memes**, and **YouTube**, so you only read what you care about.
+we waste so many times doom scrolling in various social platforms for daily news, teas, updates. but what if theres a digest platform where u can actually see your every updates, news, teas collected from various platfrms depending on your selected interests n yes heres how frontpage scrap comes in. 
 
 **No API key, no account, no dependencies** (Python standard library only).
 Frontpage Scrap reads public RSS/Atom feeds — the simple lists of newest posts
@@ -97,12 +95,12 @@ Example output (`--sample`):
 
 ## Categories
 
-| Category   | Sources                                              |
-|------------|------------------------------------------------------|
-| `tech`     | Hacker News, Ars Technica, The Verge                 |
-| `politics` | BBC Politics, NPR Politics, The Guardian Politics    |
-| `memes`    | Lemmy meme communities, Programmer Humor             |
-| `youtube`  | Veritasium, Marques Brownlee, Kurzgesagt             |
+| Category   | Sources                                                         |
+|------------|-----------------------------------------------------------------|
+| `tech`     | Hacker News, Ars Technica, The Verge n many more                |
+| `politics` | BBC Politics, NPR Politics, The Guardian Politics n many more   |
+| `memes`    | Lemmy meme communities, Programmer Humor  n many more           |
+| `youtube`  | Veritasium, Marques Brownlee, Kurzgesagt      n many more       |
 
 Run `python -m frontpage_scrap --list-categories` for the exact list, and
 `python -m frontpage_scrap --help` for every option.
