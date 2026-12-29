@@ -19,6 +19,7 @@ from .digest import (
 )
 from .feed import fetch_items
 from .models import Item
+from .store import DEFAULT_DB_PATH, SeenStore
 
 # Small pause between feed requests so we stay polite to every site.
 PACING_SECONDS = 0.5
@@ -161,6 +162,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="Write the digest to this file instead of printing it",
     )
     parser.add_argument(
+        "--show-seen",
+        action="store_true",
+        help="Include items already seen in previous runs",
+    )
+    parser.add_argument(
+        "--db",
+        metavar="PATH",
+        default=None,
+        help="SQLite database file for remembering seen items (default: seen.db)",
+    )
+    parser.add_argument(
         "--sample",
         action="store_true",
         help="Use bundled sample data instead of the network (great first try)",
@@ -194,6 +206,9 @@ def resolve_settings(args, config: Config) -> None:
         args.sort = config.sort
     if args.format is None:
         args.format = config.format or "markdown"
+    args.db_configured = args.db is not None or config.db is not None
+    if args.db is None:
+        args.db = config.db
 
 
 def collect_items(args, sleep=time.sleep) -> list[Item]:
@@ -268,10 +283,23 @@ def main(argv: list[str] | None = None) -> int:
     items = dedupe(filter_keywords(collected, include=args.keyword, exclude=args.exclude))
     if since is not None:
         items = filter_since(items, since)
-    if args.sort:
-        items = sort_items(items, args.sort)
-    if args.max_total is not None:
-        items = items[: args.max_total]
+
+    use_store = (not args.sample) or args.db_configured
+    if use_store:
+        db_path = Path(args.db) if args.db else DEFAULT_DB_PATH
+        with SeenStore(db_path) as store:
+            if not args.show_seen:
+                items = store.filter_unseen(items)
+            if args.sort:
+                items = sort_items(items, args.sort)
+            if args.max_total is not None:
+                items = items[: args.max_total]
+            store.mark_seen(items)
+    else:
+        if args.sort:
+            items = sort_items(items, args.sort)
+        if args.max_total is not None:
+            items = items[: args.max_total]
 
     output = render_json(items) if args.format == "json" else render_markdown(items)
 
