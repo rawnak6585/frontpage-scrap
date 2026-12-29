@@ -46,6 +46,7 @@ class Config:
     max_total: int | None = None
     sort: str | None = None
     format: str | None = None
+    db: str | None = None
 
 
 def _string_list(value, key: str) -> list[str]:
@@ -108,7 +109,7 @@ def parse_config(data) -> Config:
         data, "limit_per_feed", "limit_per_source", "limit"
     )
     config.max_total = _optional_int(data, "max_total")
-    for key in ("since", "sort", "format"):
+    for key in ("since", "sort", "format", "db"):
         value = data.get(key)
         if value is not None and not isinstance(value, str):
             raise ConfigError(f"Config key {key!r} must be a string.")
