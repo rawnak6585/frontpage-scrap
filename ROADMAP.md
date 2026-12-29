@@ -34,11 +34,13 @@ one shippable piece per day. Check an item off when its pull request merges.
       `frontpage_scrap`; CLI is `python -m frontpage_scrap` with `--category`,
       `--list-categories`, keyword include/exclude, and custom feed URLs.
       Tests use a fake opener, so they never hit a live site.
-- [ ] Day 4 (Dec 30): JSON config file (`examples/config.example.json`)
-      where users define their own categories and sources; CLI arguments
-      override config. `--since` filter and `--max-total` cap.
-- [ ] Day 5 (Dec 31): `--sort` option (newest/oldest first) and JSON
-      export (`--format json`), both with tests.
+- [x] Day 4 (Dec 30), done Dec 29: JSON config file
+      (`examples/config.example.json`) where users define their own
+      categories and sources; CLI arguments override config. `--since`
+      filter and `--max-total` cap, with tests.
+- [x] Day 5 (Dec 31), done Dec 29: `--sort` option (newest/oldest
+      first) and JSON export (`--format json`, grouped by category),
+      both with tests.
 - [ ] Day 6 (Jan 1): Remember seen items in a local SQLite file so
       digests only show new ones, with a `--show-seen` flag.
 - [ ] Day 7 (Jan 2): HTML output (`--format html`) — the digest as a

@@ -1,7 +1,20 @@
 {
-  "categories": ["tech", "youtube"],
-  "custom_feeds": ["https://example.com/feed.xml"],
-  "keywords": ["python", "release"],
+  "categories": {
+    "Tech": [
+      {"name": "Hacker News", "url": "https://news.ycombinator.com/rss"},
+      {"name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index"}
+    ],
+    "YouTube": [
+      {"name": "Veritasium", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA"}
+    ],
+    "My Picks": [
+      "https://example.com/feed.xml"
+    ]
+  },
+  "keywords": [],
   "exclude": ["crypto"],
-  "limit_per_feed": 5
+  "limit_per_feed": 3,
+  "max_total": 20,
+  "sort": "newest",
+  "format": "markdown"
 }

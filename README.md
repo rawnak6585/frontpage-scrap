@@ -40,7 +40,26 @@ python -m frontpage_scrap --category tech -k python -x crypto -o digest.md
 
 # Add any feed of your own
 python -m frontpage_scrap https://example.com/feed.xml
+
+# Your own page from a config file (your categories, your sources)
+python -m frontpage_scrap --config examples/config.example.json
+
+# Only today's items, newest first, at most 20 on the whole page
+python -m frontpage_scrap --category tech --since 2026-12-27 --sort newest --max-total 20
+
+# JSON instead of Markdown (for other programs to read)
+python -m frontpage_scrap --category tech --format json
 ```
+
+## Make it yours: the config file
+
+Copy `examples/config.example.json`, edit it, and run with `--config`.
+In it you define your own categories (any name, any feed URLs), keywords
+to keep or drop, items per feed, a `--since` date, a `--max-total` cap,
+sorting, and output format — so your page is one short command every
+morning. Anything you type on the command line overrides the file.
+`categories` can also be a simple list of built-in names, like
+`["tech", "youtube"]`.
 
 Example output (`--sample`):
 
