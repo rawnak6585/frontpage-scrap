@@ -116,8 +116,8 @@ def parse_config(data) -> Config:
         setattr(config, key, value)
     if config.sort is not None and config.sort not in ("newest", "oldest"):
         raise ConfigError("Config key 'sort' must be \"newest\" or \"oldest\".")
-    if config.format is not None and config.format not in ("markdown", "json"):
-        raise ConfigError("Config key 'format' must be \"markdown\" or \"json\".")
+    if config.format is not None and config.format not in ("markdown", "json", "html"):
+        raise ConfigError("Config key 'format' must be \"markdown\", \"json\" or \"html\".")
     return config
 
 

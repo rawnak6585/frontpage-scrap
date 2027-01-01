@@ -45,3 +45,39 @@ def test_render_markdown_groups_by_category_with_sources():
 
 def test_render_markdown_empty():
     assert "No items matched" in render_markdown([], today=date(2026, 12, 27))
+
+
+def test_render_html_groups_by_category_with_links():
+    from frontpage_scrap.digest import render_html
+
+    output = render_html(dedupe(ITEMS), today=date(2026, 12, 27))
+    assert output.startswith("<!DOCTYPE html>")
+    assert "<title>Frontpage Scrap — 2026-12-27</title>" in output
+    assert "<h2>Tech</h2>" in output
+    assert '<a href="https://example.com/1">Python tips</a>' in output
+    assert output.index("<h2>Tech</h2>") < output.index("<h2>Memes</h2>")
+
+
+def test_render_html_escapes_feed_text_and_unsafe_links():
+    from frontpage_scrap.digest import render_html
+
+    evil = [
+        Item(
+            title="<script>alert(1)</script>",
+            url="javascript:alert(1)",
+            category="Tech & <b>More</b>",
+            source="Evil <Feed>",
+            summary='Quotes "and" <tags>',
+        )
+    ]
+    output = render_html(evil, today=date(2026, 12, 27))
+    assert "<script>" not in output
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in output
+    assert "javascript:" not in output
+    assert "<h2>Tech &amp; &lt;b&gt;More&lt;/b&gt;</h2>" in output
+
+
+def test_render_html_empty():
+    from frontpage_scrap.digest import render_html
+
+    assert "No items matched" in render_html([], today=date(2026, 12, 27))

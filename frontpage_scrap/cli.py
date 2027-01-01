@@ -13,6 +13,7 @@ from .digest import (
     dedupe,
     filter_keywords,
     filter_since,
+    render_html,
     render_json,
     render_markdown,
     sort_items,
@@ -83,6 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  python -m frontpage_scrap --category tech --since 2026-12-27 "
             "--sort newest --max-total 20\n"
             "  python -m frontpage_scrap --category tech --format json\n"
+            "  python -m frontpage_scrap --sample --format html -o today.html\n"
             "  python -m frontpage_scrap https://example.com/feed.xml"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -152,7 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--format",
-        choices=["markdown", "json"],
+        choices=["markdown", "json", "html"],
         default=None,
         help="Output format (default: markdown)",
     )
@@ -301,7 +303,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.max_total is not None:
             items = items[: args.max_total]
 
-    output = render_json(items) if args.format == "json" else render_markdown(items)
+    render = {"json": render_json, "html": render_html}.get(args.format, render_markdown)
+    output = render(items)
 
     if args.output:
         Path(args.output).write_text(output, encoding="utf-8")

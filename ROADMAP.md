@@ -44,9 +44,9 @@ one shippable piece per day. Check an item off when its pull request merges.
 - [x] Day 6 (Jan 1), done Dec 29: Remember seen items in a local
       SQLite file (`seen.db`) so digests only show new ones, with
       `--show-seen` and `--db` flags and tests. Contributed in PR #7.
-- [ ] Day 7 (Jan 2): HTML output (`--format html`) — the digest as a
-      simple web page with one section per category. Real sample output at
-      the top of the README.
+- [x] Day 7 (Jan 2), done Jan 1: HTML output (`--format html`) — the
+      digest as a standalone web page with one section per category,
+      feed text escaped, with tests.
 - [ ] Days 8–10 (Jan 3–5): Polish — more sources per category, edge
       cases, error messages, extra tests, and README/CONTRIBUTING cleanup.
 - [ ] Days 11–14 (Jan 6–9): Buffer for surprises, then release v0.2.0

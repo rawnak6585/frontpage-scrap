@@ -1,8 +1,10 @@
 """Filter, sort, deduplicate, and render items as a digest."""
 
+import html
 import json
 from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse
 
 from .models import Item
 
@@ -142,3 +144,61 @@ def render_json(items: list[Item], today: date | None = None) -> str:
         "categories": by_category,
     }
     return json.dumps(payload, indent=2, ensure_ascii=False)
+
+
+def render_html(items: list[Item], today: date | None = None) -> str:
+    """Render items as a standalone HTML page, grouped by category.
+
+    Everything from a feed is escaped before it goes into the page, so a
+    title containing "<script>" shows up as text instead of running. Only
+    http/https links become clickable; anything else is shown as plain text.
+    The styling is inline, so the one file works anywhere with no extras.
+    """
+    today = today or date.today()
+    by_category: dict[str, list[Item]] = {}
+    for item in items:
+        by_category.setdefault(item.category, []).append(item)
+
+    lines = [
+        "<!DOCTYPE html>",
+        '<html lang="en">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        f"<title>Frontpage Scrap — {today.isoformat()}</title>",
+        "<style>",
+        "body { font-family: Georgia, 'Times New Roman', serif; margin: 2rem auto;",
+        "       max-width: 44rem; padding: 0 1rem; line-height: 1.5; color: #1a1a1a;",
+        "       background: #fdfcf8; }",
+        "h1 { font-size: 1.8rem; border-bottom: 3px double #1a1a1a; padding-bottom: .4rem; }",
+        "h2 { font-size: 1.25rem; margin-top: 2rem; text-transform: uppercase;",
+        "     letter-spacing: .05em; }",
+        "ul { list-style: none; padding: 0; }",
+        "li { margin: .6rem 0; }",
+        "a { color: #1a1a1a; text-decoration-color: #b08d3c; }",
+        ".source { color: #666; font-size: .9rem; }",
+        ".summary { color: #444; margin: .15rem 0 0; }",
+        "</style>",
+        "</head>",
+        "<body>",
+        f"<h1>Frontpage Scrap — {today.isoformat()}</h1>",
+    ]
+    if not items:
+        lines.append("<p>No items matched today. Try different categories or keywords.</p>")
+    for category, category_items in by_category.items():
+        lines.append(f"<h2>{html.escape(category)}</h2>")
+        lines.append("<ul>")
+        for item in category_items:
+            title = html.escape(item.title)
+            if urlparse(item.url).scheme in ("http", "https"):
+                link = f'<a href="{html.escape(item.url, quote=True)}">{title}</a>'
+            else:
+                link = title
+            lines.append(f"<li>{link} "
+                         f'<span class="source">— {html.escape(item.source)}</span>')
+            if item.summary:
+                lines.append(f'<p class="summary">{html.escape(item.summary)}</p>')
+            lines.append("</li>")
+        lines.append("</ul>")
+    lines += ["</body>", "</html>", ""]
+    return "\n".join(lines)

@@ -5,7 +5,8 @@ we waste so many times doom scrolling in various social platforms for daily news
 **No API key, no account, no dependencies** (Python standard library only).
 Frontpage Scrap reads public RSS/Atom feeds — the simple lists of newest posts
 that many sites publish for programs — filters them by your keywords, removes
-duplicates, and renders a clean Markdown digest grouped by category.
+duplicates, and renders a clean digest grouped by category — as Markdown, JSON, or a
+standalone HTML page (`--format html`).
 
 > **Why the pivot?** This project started as a Reddit digest. On
 > 2026-12-27 a live test from a home connection confirmed what a datacenter
@@ -47,6 +48,9 @@ python -m frontpage_scrap --category tech --since 2026-12-27 --sort newest --max
 
 # JSON instead of Markdown (for other programs to read)
 python -m frontpage_scrap --category tech --format json
+
+# A standalone HTML page you can open in a browser
+python -m frontpage_scrap --category tech --category youtube --format html -o today.html
 
 # Show everything again, including items seen in previous runs
 python -m frontpage_scrap --category tech --show-seen
